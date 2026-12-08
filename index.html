@@ -11,7 +11,10 @@ body{background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;heigh
 .view{position:absolute;inset:0;perspective:700px;overflow:hidden}
 .hall{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
 .plane{position:absolute;width:1400px;height:3200px;left:-700px;top:-1600px;will-change:transform;background:repeating-linear-gradient(#1e8bff55 0 2px,transparent 2px 200px),repeating-linear-gradient(90deg,#1e8bff33 0 2px,transparent 2px 200px)}
-a{position:absolute;width:min(340px,64vw);left:calc(min(340px,64vw) / -2);top:-140px;padding:12px;background:#101a2e;border:2px solid var(--blue);border-radius:12px;color:var(--fg);text-decoration:none}
+.hall>a{position:absolute;width:min(340px,64vw);left:calc(min(340px,64vw) / -2);top:-140px;padding:12px;background:#101a2e;border:2px solid var(--blue);border-radius:12px;color:var(--fg);text-decoration:none}
+#about{position:absolute;width:min(680px,90vw);left:calc(min(680px,90vw) / -2);top:0;padding:clamp(24px,5vw,48px);background:#101a2e;border:2px solid var(--blue);border-radius:20px;text-align:center;line-height:1.6;font-size:clamp(15px,2.4vw,20px)}
+#about h2{font-size:clamp(30px,6vw,52px);margin-bottom:14px}
+#about a{display:inline-block;margin-top:20px;padding:12px 28px;border-radius:40px;background:var(--blue);color:var(--fg);text-decoration:none;font-weight:700}
 a i{display:block;height:200px;margin-bottom:10px;border-radius:6px;background:linear-gradient(135deg,#1e8bff,#0b1220);overflow:hidden}
 img{width:100%;height:100%;object-fit:cover}
 b{font-size:22px}
@@ -34,36 +37,48 @@ footer p{color:var(--fg);margin-bottom:6px}
   <a href="https://foxtv.tilda.ws/asosiybolim" target="_blank" rel="noopener"><i><img src="img/cinemauz.jpg" alt="" onerror="this.remove()"></i><b>CinemaUz</b><small>Kino platformasi</small></a>
   <a href="https://prismatic-seahorse-35da1a.netlify.app/" target="_blank" rel="noopener"><i><img src="img/bozor-nigoh.jpg" alt="" onerror="this.remove()"></i><b>Bozor Nigoh</b><small>Demo trading platformasi</small></a>
   <a href="https://github.com/ozodazamatov797-cloud/amaliy-vazifa" target="_blank" rel="noopener"><i><img src="img/codestart.jpg" alt="" onerror="this.remove()"></i><b>CodeStart</b><small>Portfolio sahifasi (kod)</small></a>
+  <section id="about">
+    <h2>Men haqimda</h2>
+    <p>Salom, men Ozodman. Frontend dasturlashni o'rganayotgan boshlovchi dasturchiman. Bilimimni amaliy loyihalar yasab oshiraman.</p>
+    <a href="https://t.me/webnex_community" target="_blank" rel="noopener">Telegram: WebNex</a>
+  </section>
 </div></div>
 <footer><p>Eslatma: bu saytlarga hech kim buyurtma bermagan. Ularni o'z ustimda ishlash maqsadida yasaganman.</p>Yurish uchun sichqonchani qimirlating yoki g'ildirakni aylantiring</footer>
 <script>
-const cards = [...document.querySelectorAll('a')];
+const cards = [...document.querySelectorAll('.hall > a')];
 const planes = document.querySelectorAll('.plane');
 const hall = document.querySelector('.hall');
-const gap = 450, length = gap * cards.length;
+const gap = 450, end = gap * cards.length + 500;
+const about = document.getElementById('about');
 let target = 0, pos = 0, look = 0, last;
-addEventListener('wheel', e => target += e.deltaY);
+const walk = n => target = Math.max(0, Math.min(end, target + n));
+addEventListener('wheel', e => walk(e.deltaY));
 addEventListener('pointermove', e => {
   look = e.clientX / innerWidth - .5;
-  if (last) target += Math.hypot(e.clientX - last.x, e.clientY - last.y) * (e.pointerType === 'touch' ? 3 : .8);
+  // karta ustida turganda to'xtaydi, shunda bosish oson
+  if (e.pointerType === 'mouse' && e.target.closest('.hall > a')) target = pos;
+  else if (last) walk(Math.hypot(e.clientX - last.x, e.clientY - last.y) * (e.pointerType === 'touch' ? 3 : .8));
   last = { x: e.clientX, y: e.clientY };
 });
 addEventListener('pointerup', e => { if (e.pointerType === 'touch') last = null; });
 (function loop() {
-  // karta ustida turganda to'xtaydi, shunda bosish oson
-  if (document.querySelector('a:hover')) target = pos;
   pos += (target - pos) * .07;
   const side = Math.min(330, innerWidth * .42);
   cards.forEach((c, i) => {
-    const d = ((i * gap + 500 - pos) % length + length) % length - 200;
+    const d = i * gap + 300 - pos;
     const s = i % 2 ? 1 : -1;
     c.style.transform = `translate3d(${s * side}px, 0, ${-d}px) rotateY(${-s * 35}deg)`;
     c.style.opacity = Math.max(0, Math.min(1, (d + 200) / 200, (2400 - d) / 900));
+    c.style.visibility = d < -200 ? 'hidden' : 'visible';
   });
+  const d = end - pos;
+  about.style.transform = `translate3d(0, -50%, ${-d}px)`;
+  about.style.opacity = Math.max(0, Math.min(1, (1400 - d) / 900));
+  about.style.visibility = d > 1400 ? 'hidden' : 'visible';
   planes.forEach((p, i) => {
     p.style.transform = `translateY(${i ? -350 : 350}px) rotateX(90deg) translateY(${((pos % 200) + 200) % 200}px)`;
   });
-  hall.style.transform = `rotateY(${look * 12}deg)`;
+  hall.style.transform = `rotateY(${look * 12 * Math.min(1, d / 600)}deg)`;
   requestAnimationFrame(loop);
 })();
 </script>
