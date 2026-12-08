@@ -10,3 +10,5 @@ Beginner frontend developer. Zamonaviy web saytlar.
 - [Bozor Nigoh](https://prismatic-seahorse-35da1a.netlify.app/)
 - [CodeStart](https://github.com/ozodazamatov797-cloud/amaliy-vazifa)
 - [Telegram](https://t.me/webnex_community)
+
+> Eslatma: bu saytlarga hech kim buyurtma bermagan. Ularni o'z ustimda ishlash maqsadida yasaganman.
