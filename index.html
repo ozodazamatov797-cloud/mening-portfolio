@@ -10,8 +10,8 @@
 body{background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;height:100dvh;overflow:hidden;touch-action:none}
 .view{position:absolute;inset:0;perspective:700px;overflow:hidden}
 .hall{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
-.plane{position:absolute;width:1400px;height:5000px;left:-700px;top:-2500px;background:repeating-linear-gradient(#1e8bff55 0 2px,transparent 2px 200px),repeating-linear-gradient(90deg,#1e8bff33 0 2px,transparent 2px 200px)}
-a{position:absolute;width:min(340px,64vw);left:calc(min(340px,64vw) / -2);top:-140px;padding:12px;background:#101a2e;border:2px solid var(--blue);border-radius:12px;box-shadow:0 0 40px #1e8bff66;color:var(--fg);text-decoration:none}
+.plane{position:absolute;width:1400px;height:3200px;left:-700px;top:-1600px;will-change:transform;background:repeating-linear-gradient(#1e8bff55 0 2px,transparent 2px 200px),repeating-linear-gradient(90deg,#1e8bff33 0 2px,transparent 2px 200px)}
+a{position:absolute;width:min(340px,64vw);left:calc(min(340px,64vw) / -2);top:-140px;padding:12px;background:#101a2e;border:2px solid var(--blue);border-radius:12px;color:var(--fg);text-decoration:none}
 a i{display:block;height:200px;margin-bottom:10px;border-radius:6px;background:linear-gradient(135deg,#1e8bff,#0b1220);overflow:hidden}
 img{width:100%;height:100%;object-fit:cover}
 b{font-size:22px}
@@ -61,8 +61,7 @@ addEventListener('pointerup', e => { if (e.pointerType === 'touch') last = null;
     c.style.opacity = Math.max(0, Math.min(1, (d + 200) / 200, (2400 - d) / 900));
   });
   planes.forEach((p, i) => {
-    p.style.transform = `translateY(${i ? -350 : 350}px) rotateX(90deg)`;
-    p.style.backgroundPositionY = `${pos}px`;
+    p.style.transform = `translateY(${i ? -350 : 350}px) rotateX(90deg) translateY(${((pos % 200) + 200) % 200}px)`;
   });
   hall.style.transform = `rotateY(${look * 12}deg)`;
   requestAnimationFrame(loop);
