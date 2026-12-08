@@ -3,52 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WebNex 3D</title>
+<title>Ozod | WebNex</title>
 <style>
-:root{--bg:#07080c;--fg:#fff;--blue:#1e8bff}
+:root{--bg:#05060a;--fg:#fff;--blue:#1e8bff}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:radial-gradient(circle at 50% 40%,#10203d,var(--bg) 70%);color:var(--fg);font-family:system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5vh;overflow:hidden;perspective:900px}
-.logo{font-weight:800;letter-spacing:6px}
-.scene{width:min(760px,86vw);padding:clamp(14px,3vw,32px);transform-style:preserve-3d;background:#0d111b;border:1px solid #1e8bff66;border-radius:18px;box-shadow:0 40px 90px #000a,0 0 60px #1e8bff33}
-h1{font-size:clamp(24px,5vw,46px);transform:translateZ(70px);margin-bottom:18px}
-h1 span{color:var(--blue)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;transform-style:preserve-3d}
-.grid a{padding:14px;border-radius:14px;background:#182238;border:1px solid #fff3;color:var(--fg);text-decoration:none;transform:translateZ(50px);transition:transform .2s,background .2s}
-.grid a:nth-child(even){transform:translateZ(100px)}
-.grid a:hover{background:var(--blue)}
-small{display:block;opacity:.7;margin-top:4px}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;height:100dvh;overflow:hidden;touch-action:none}
+.view{position:absolute;inset:0;perspective:700px;overflow:hidden}
+.hall{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.plane{position:absolute;width:1400px;height:5000px;left:-700px;top:-2500px;background:repeating-linear-gradient(#1e8bff55 0 2px,transparent 2px 200px),repeating-linear-gradient(90deg,#1e8bff33 0 2px,transparent 2px 200px)}
+a{position:absolute;width:min(340px,64vw);left:calc(min(340px,64vw) / -2);top:-140px;padding:12px;background:#101a2e;border:2px solid var(--blue);border-radius:12px;box-shadow:0 0 40px #1e8bff66;color:var(--fg);text-decoration:none}
+a i{display:block;height:200px;margin-bottom:10px;border-radius:6px;background:linear-gradient(135deg,#1e8bff,#0b1220);overflow:hidden}
+img{width:100%;height:100%;object-fit:cover}
+b{font-size:22px}
+small{display:block;opacity:.7}
+header,footer{position:fixed;width:100%;text-align:center;pointer-events:none}
+header{top:20px;font-weight:800;letter-spacing:6px}
+footer{bottom:18px;opacity:.6;font-size:14px}
 </style>
 </head>
 <body>
-<div class="logo">&lt;/&gt; WEBNEX</div>
-<div class="scene">
-  <h1>Ozodning <span>ishlari</span></h1>
-  <div class="grid">
-    <a href="https://ozodazamatov797-cloud.github.io/xumora-shop/" target="_blank" rel="noopener"><b>Xumora shop</b><small>Kiyim do'koni</small></a>
-    <a href="https://foxtv.tilda.ws/" target="_blank" rel="noopener"><b>Husain atr</b><small>Atir do'koni</small></a>
-    <a href="https://foxtv.tilda.ws/novastudio" target="_blank" rel="noopener"><b>Nova Studio</b><small>Kreativ studiya</small></a>
-    <a href="https://foxtv.tilda.ws/page426195203.html" target="_blank" rel="noopener"><b>Karyera Markazi</b><small>Ish topish platformasi</small></a>
-    <a href="https://foxtv.tilda.ws/asosiybolim" target="_blank" rel="noopener"><b>CinemaUz</b><small>Kino platformasi</small></a>
-    <a href="https://prismatic-seahorse-35da1a.netlify.app/" target="_blank" rel="noopener"><b>Bozor Nigoh</b><small>Demo trading platformasi</small></a>
-    <a href="https://github.com/ozodazamatov797-cloud/amaliy-vazifa" target="_blank" rel="noopener"><b>CodeStart</b><small>Portfolio sahifasi (kod)</small></a>
-  </div>
-</div>
+<header>&lt;/&gt; WEBNEX</header>
+<div class="view"><div class="hall">
+  <div class="plane"></div>
+  <div class="plane"></div>
+  <a href="https://ozodazamatov797-cloud.github.io/xumora-shop/" target="_blank" rel="noopener"><i><img src="img/xumora.jpg" alt="" onerror="this.remove()"></i><b>Xumora shop</b><small>Kiyim do'koni</small></a>
+  <a href="https://foxtv.tilda.ws/" target="_blank" rel="noopener"><i><img src="img/husain-atr.jpg" alt="" onerror="this.remove()"></i><b>Husain atr</b><small>Atir do'koni</small></a>
+  <a href="https://foxtv.tilda.ws/novastudio" target="_blank" rel="noopener"><i><img src="img/nova-studio.jpg" alt="" onerror="this.remove()"></i><b>Nova Studio</b><small>Kreativ studiya</small></a>
+  <a href="https://foxtv.tilda.ws/page426195203.html" target="_blank" rel="noopener"><i><img src="img/karyera.jpg" alt="" onerror="this.remove()"></i><b>Karyera Markazi</b><small>Ish topish platformasi</small></a>
+  <a href="https://foxtv.tilda.ws/asosiybolim" target="_blank" rel="noopener"><i><img src="img/cinemauz.jpg" alt="" onerror="this.remove()"></i><b>CinemaUz</b><small>Kino platformasi</small></a>
+  <a href="https://prismatic-seahorse-35da1a.netlify.app/" target="_blank" rel="noopener"><i><img src="img/bozor-nigoh.jpg" alt="" onerror="this.remove()"></i><b>Bozor Nigoh</b><small>Demo trading platformasi</small></a>
+  <a href="https://github.com/ozodazamatov797-cloud/amaliy-vazifa" target="_blank" rel="noopener"><i><img src="img/codestart.jpg" alt="" onerror="this.remove()"></i><b>CodeStart</b><small>Portfolio sahifasi (kod)</small></a>
+</div></div>
+<footer>Yurish uchun sichqonchani qimirlating yoki g'ildirakni aylantiring</footer>
 <script>
-const scene = document.querySelector('.scene');
-let tx = 0, ty = 0, x = 0, y = 0, last = -9999;
+const cards = [...document.querySelectorAll('a')];
+const planes = document.querySelectorAll('.plane');
+const hall = document.querySelector('.hall');
+const gap = 450, length = gap * cards.length;
+let target = 0, pos = 0, look = 0, last;
+addEventListener('wheel', e => target += e.deltaY);
 addEventListener('pointermove', e => {
-  tx = e.clientX / innerWidth - .5;
-  ty = e.clientY / innerHeight - .5;
-  last = performance.now();
+  look = e.clientX / innerWidth - .5;
+  if (last) target += Math.hypot(e.clientX - last.x, e.clientY - last.y) * (e.pointerType === 'touch' ? 3 : .8);
+  last = { x: e.clientX, y: e.clientY };
 });
-(function loop(t = 0) {
-  // sichqoncha 1.5 soniya qimirlamasa, o'zi aylanadi
-  if (t - last > 1500) { tx = Math.sin(t / 1500) * .35; ty = Math.cos(t / 1900) * .25; }
-  if (!document.querySelector('.grid a:hover')) {
-    x += (tx - x) * .08;
-    y += (ty - y) * .08;
-  }
-  scene.style.transform = `rotateY(${x * 50}deg) rotateX(${-y * 40}deg)`;
+addEventListener('pointerup', e => { if (e.pointerType === 'touch') last = null; });
+(function loop() {
+  // karta ustida turganda to'xtaydi, shunda bosish oson
+  if (document.querySelector('a:hover')) target = pos;
+  pos += (target - pos) * .07;
+  const side = Math.min(330, innerWidth * .42);
+  cards.forEach((c, i) => {
+    const d = ((i * gap + 500 - pos) % length + length) % length - 200;
+    const s = i % 2 ? 1 : -1;
+    c.style.transform = `translate3d(${s * side}px, 0, ${-d}px) rotateY(${-s * 35}deg)`;
+    c.style.opacity = Math.max(0, Math.min(1, (d + 200) / 200, (2400 - d) / 900));
+  });
+  planes.forEach((p, i) => {
+    p.style.transform = `translateY(${i ? -350 : 350}px) rotateX(90deg)`;
+    p.style.backgroundPositionY = `${pos}px`;
+  });
+  hall.style.transform = `rotateY(${look * 12}deg)`;
   requestAnimationFrame(loop);
 })();
 </script>
