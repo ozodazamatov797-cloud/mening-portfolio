@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WebNex 3D</title>
+<style>
+:root{--bg:#07080c;--fg:#fff;--blue:#1e8bff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:radial-gradient(circle at 50% 40%,#10203d,var(--bg) 70%);color:var(--fg);font-family:system-ui,sans-serif;overflow-x:hidden}
+.hero{height:100vh;display:grid;place-items:center;perspective:1000px}
+.works{max-width:760px;margin:auto;padding:40px 20px}
+.works a{display:block;margin-top:16px;padding:20px;border:1px solid #1e8bff66;border-radius:14px;color:var(--fg);text-decoration:none}
+.scene{position:relative;width:min(760px,86vw);aspect-ratio:16/10;transform-style:preserve-3d}
+.layer{position:absolute;transform-style:preserve-3d}
+.window{inset:0;background:#0d111b;border:1px solid #1e8bff66;border-radius:18px;box-shadow:0 40px 90px #000a,0 0 60px #1e8bff33}
+.dots{padding:14px;color:#456;letter-spacing:4px}
+.title{inset:22% 8% auto;transform:translateZ(80px);font-size:clamp(26px,6vw,60px);font-weight:800;line-height:1.1}
+.title span{color:var(--blue)}
+.btn{left:8%;top:62%;transform:translateZ(120px);background:var(--blue);padding:12px 26px;border-radius:40px;font-weight:700;box-shadow:0 15px 30px #1e8bff66}
+.card{width:26%;padding:16px;border-radius:14px;background:#ffffff14;border:1px solid #fff3;backdrop-filter:blur(8px);font-size:clamp(11px,1.8vw,16px);font-weight:600}
+.c1{right:-7%;top:8%;transform:translateZ(150px)}
+.c2{right:6%;bottom:-8%;transform:translateZ(200px)}
+.c3{left:-7%;bottom:6%;transform:translateZ(60px)}
+.logo{top:6%;width:100%;text-align:center;position:absolute;font-weight:800;letter-spacing:6px}
+</style>
+</head>
+<body>
+<div class="logo">&lt;/&gt; WEBNEX</div>
+<div class="hero">
+<div class="scene">
+  <div class="layer window"><div class="dots">●●●</div></div>
+  <div class="layer title">Biznesingiz uchun<br><span>zamonaviy sayt</span></div>
+  <div class="layer btn">Buyurtma berish</div>
+  <div class="layer card c1">🛒 Online do'kon</div>
+  <div class="layer card c2">🚀 Landing page</div>
+  <div class="layer card c3">🎨 Portfolio</div>
+</div>
+</div>
+<section class="works">
+  <h2>Ozodning ishlari</h2>
+  <a href="https://github.com/ozodazamatov797-cloud/xumora-shop"><b>Xumora shop</b><br>Qo'lda tikilgan kiyimlar uchun onlayn do'kon (HTML, CSS, JavaScript)</a>
+  <a href="https://github.com/ozodazamatov797-cloud/amaliy-vazifa"><b>CodeStart</b><br>Shaxsiy portfolio sahifasi (HTML, CSS)</a>
+</section>
+<script>
+const scene = document.querySelector('.scene');
+let tx = 0, ty = 0, x = 0, y = 0, last = -9999;
+addEventListener('pointermove', e => {
+  tx = e.clientX / innerWidth - .5;
+  ty = e.clientY / innerHeight - .5;
+  last = performance.now();
+});
+(function loop(t = 0) {
+  // sichqoncha 3 soniya qimirlamasa, o'zi aylanadi
+  if (t - last > 3000) { tx = Math.sin(t / 1500) * .35; ty = Math.cos(t / 1900) * .25; }
+  x += (tx - x) * .08;
+  y += (ty - y) * .08;
+  scene.style.transform = `rotateY(${x * 40}deg) rotateX(${-y * 30}deg)`;
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
