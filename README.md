@@ -1,6 +1,6 @@
-# Ozod | WebNex
+# WebNex
 
-Beginner frontend developer. Zamonaviy web saytlar.
+Zamonaviy web saytlar.
 
 - [Xumora shop](https://ozodazamatov797-cloud.github.io/xumora-shop/)
 - [Husain atr](https://foxtv.tilda.ws/)
